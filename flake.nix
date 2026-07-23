@@ -11,8 +11,6 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    hyprpanel.url = "github:Jas-SinghFSU/HyprPanel";
-
     stylix.url = "github:danth/stylix";
 
     hyprland.url = "github:hyprwm/Hyprland";
