@@ -28,7 +28,6 @@ let
 
   autostartCmds = [
     "hyprctl setcursor Bibata-ModernClassic 22"
-    "hyprpanel"
     "solaar -w 'hide'"
   ];
 in {

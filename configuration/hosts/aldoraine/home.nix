@@ -4,7 +4,7 @@
 
     # system
     ../../../modules/home/system/wofi
-		../../../modules/home/system/hyprpanel
+    ../../../modules/home/system/waybar
     ../../../modules/home/system/hyprland
     ../../../modules/home/system/awww
     ../../../modules/home/system/wallust
