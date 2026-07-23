@@ -1,9 +1,22 @@
-{ pkgs, inputs, config, lib, ... }:
+{
+  pkgs,
+  inputs,
+  config,
+  lib,
+  ...
+}:
 let
   hlLib = import ./lib.nix { inherit lib; };
 
   inherit (config.var.theme)
-    border-size gaps-in gaps-out active-opacity inactive-opacity rounding blur;
+    border-size
+    gaps-in
+    gaps-out
+    active-opacity
+    inactive-opacity
+    rounding
+    blur
+    ;
 
   inherit (config.var) keyboardLayout;
 
@@ -30,7 +43,8 @@ let
     "hyprctl setcursor Bibata-ModernClassic 22"
     "solaar -w 'hide'"
   ];
-in {
+in
+{
   home.packages = with pkgs; [
     qt5.qtwayland
     qt6.qtwayland
@@ -98,7 +112,11 @@ in {
           gaps_out = gaps-out;
           border_size = border-size;
           # border_part_of_window = true;
-          layout = "master";
+          layout = "dwindle";
+        };
+
+        dwindle = {
+					preserve_split = true;
         };
 
         decoration = {
@@ -112,10 +130,14 @@ in {
             render_power = 3;
           };
 
-          blur = { enabled = blur; };
+          blur = {
+            enabled = blur;
+          };
         };
 
-        animations = { enabled = true; };
+        animations = {
+          enabled = true;
+        };
 
         input = {
           kb_layout = keyboardLayout;
@@ -134,21 +156,38 @@ in {
         };
       };
 
-      window_rule = {
-        name = "modal-tag";
-        match = { tag = "modal"; };
-        float = true;
-        pin = true;
-        center = true;
-      };
+      window_rule = [
+        {
+          name = "modal-tag";
+          match = {
+            tag = "modal";
+          };
+          float = true;
+          pin = true;
+          center = true;
+        }
+        {
+          name = "waypaper-modal";
+          match = {
+            class = "^(waypaper)$";
+          };
+          tag = "+modal";
+          size = "900 650";
+        }
+
+      ];
 
       layer_rule = [
         {
-          match = { namespace = "launcher"; };
+          match = {
+            namespace = "launcher";
+          };
           no_anim = true;
         }
         {
-          match = { namespace = "^ags-.*"; };
+          match = {
+            namespace = "^ags-.*";
+          };
           no_anim = true;
         }
       ];
@@ -162,6 +201,5 @@ in {
     };
   };
 
-  systemd.user.targets.hyprland-session.Unit.Wants =
-    [ "xdg-desktop-autostart.target" ];
+  systemd.user.targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
 }

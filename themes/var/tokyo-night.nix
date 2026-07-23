@@ -1,7 +1,7 @@
 {
-  rounding = 12;
-  gaps-in = 10;
-  gaps-out = 14;
+  rounding = 4;
+  gaps-in = 6;
+  gaps-out = 8;
   active-opacity = 0.97;
   inactive-opacity = 0.88;
   blur = true;
