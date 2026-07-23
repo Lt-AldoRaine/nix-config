@@ -1,6 +1,17 @@
 { lib, config, ... }: {
+  # Kitty uses its own font instead of Stylix's global monospace font.
+  # Colors are unaffected either way - they come from wallust's
+  # colors.conf, included last below, which always wins.
+  stylix.targets.kitty.enable = false;
+
   programs.kitty = lib.mkMerge [
-    { enable = lib.mkDefault true; }
+    {
+      enable = lib.mkDefault true;
+      font = {
+        name = "GohuFont 11 Nerd Font Mono";
+        size = 16;
+      };
+    }
     {
       extraConfig = "include colors.conf";
       settings = {
