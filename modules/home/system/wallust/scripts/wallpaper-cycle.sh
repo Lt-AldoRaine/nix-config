@@ -4,11 +4,10 @@ set -euo pipefail
 WALLPAPER_DIR="@WALLPAPER_DIR@"
 DEFAULT_WALLPAPER="@DEFAULT_WALLPAPER@"
 STATE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-index"
-HP_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/hyprpanel/config.json"
 
 mapfile -t WALLPAPERS < <(
   find "$WALLPAPER_DIR" -maxdepth 1 -type f \( \
-    -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \
+    -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \
   \) | sort
 )
 
@@ -42,33 +41,25 @@ wait_for_awww() {
   return 1
 }
 
-update_hyprpanel_wallpaper() {
-  local path="$1"
-  local colors_file="${XDG_CACHE_HOME:-$HOME/.cache}/wallust/hyprpanel-colors.json"
-  if [[ -f "$HP_CONF" ]] && command -v jq >/dev/null; then
-    local tmp
-    tmp="$(mktemp)"
-    if [[ -f "$colors_file" ]]; then
-      jq --arg img "$path" --slurpfile patch "$colors_file" \
-        '. + $patch[0] | .["wallpaper.image"] = $img' "$HP_CONF" >"$tmp"
-    else
-      jq --arg img "$path" '.["wallpaper.image"] = $img' "$HP_CONF" >"$tmp"
-    fi
-    mv "$tmp" "$HP_CONF"
-  fi
-}
-
 apply_wallpaper() {
   local path="$1"
   wait_for_awww
   awww img "$path" --transition-type grow --transition-fps 60
   wallust run "$path"
-  update_hyprpanel_wallpaper "$path"
 }
 
 current_index=0
 if [[ -f "$STATE_FILE" ]]; then
   current_index="$(cat "$STATE_FILE")"
+fi
+
+if [[ "${1:-}" == "--set" ]]; then
+  selected="${2:?"--set requires a wallpaper path"}"
+  if matched_index="$(index_for_path "$selected")"; then
+    echo "$matched_index" >"$STATE_FILE"
+  fi
+  apply_wallpaper "$selected"
+  exit 0
 fi
 
 if [[ "${1:-}" == "--init" ]]; then
