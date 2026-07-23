@@ -6,7 +6,7 @@ let
   hyprlandTemplate = ./templates/hyprland-colors.lua;
   kittyTemplate = ./templates/kitty-colors.conf;
   gtkTemplate = ./templates/gtk-colors.css;
-  hyprpanelColorsTemplate = ./templates/hyprpanel-colors.json;
+  waybarTemplate = ./templates/waybar-colors.css;
 
   wallustConfig = pkgs.writeText "wallust.toml" ''
     backend = "resized"
@@ -16,6 +16,7 @@ let
     [hooks]
     hyprland-reload = "hyprctl reload"
     kitty-reload = "killall -SIGUSR1 kitty 2>/dev/null || true"
+    waybar-reload = "pkill -u $USER -SIGUSR2 waybar 2>/dev/null || true"
 
     [templates]
     hyprland.template = "hyprland-colors.lua"
@@ -30,8 +31,8 @@ let
     gtk4.template = "gtk-colors.css"
     gtk4.target = "~/.config/gtk-4.0/colors.css"
 
-    hyprpanel.template = "hyprpanel-colors.json"
-    hyprpanel.target = "~/.cache/wallust/hyprpanel-colors.json"
+    waybar.template = "waybar-colors.css"
+    waybar.target = "~/.config/waybar/colors.css"
   '';
 
   wallpaperCycle = pkgs.writeShellScriptBin "wallpaper-cycle" (
@@ -55,7 +56,7 @@ in {
     "wallust/templates/hyprland-colors.lua".source = hyprlandTemplate;
     "wallust/templates/kitty-colors.conf".source = kittyTemplate;
     "wallust/templates/gtk-colors.css".source = gtkTemplate;
-    "wallust/templates/hyprpanel-colors.json".source = hyprpanelColorsTemplate;
+    "wallust/templates/waybar-colors.css".source = waybarTemplate;
   };
 
   systemd.user.services.wallust-init = {
