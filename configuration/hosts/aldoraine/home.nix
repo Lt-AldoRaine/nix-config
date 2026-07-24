@@ -17,6 +17,7 @@
     ../../../modules/home/programs/nvim
     ../../../modules/home/programs/thunar
     ../../../modules/home/programs/spicetify
+		../../../modules/home/programs/quickshell
   ];
 
   home = {

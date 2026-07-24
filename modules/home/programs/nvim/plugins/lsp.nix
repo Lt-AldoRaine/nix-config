@@ -29,6 +29,7 @@
           clangd.enable = true;
           nixd.enable = true;
           lua_ls.enable = true;
+					qmlls.enable = true;
         };
       };
       none-ls = {
@@ -36,11 +37,11 @@
 
         sources = {
           formatting = {
-						#black.enable = true;
+						black.enable = true;
 						clang_format.enable = true;
 						#gofmt.enable = true;
             nixfmt.enable = true;
-						#prettierd.enable = true;
+						prettierd.enable = true;
             stylua.enable = true;
           };
 
