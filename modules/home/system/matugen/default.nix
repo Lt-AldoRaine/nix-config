@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   wallpaperDir = "${config.var.configDirectory}/themes/style/wallpapers";
   defaultWallpaper = "${wallpaperDir}/Lady.png";
@@ -7,6 +12,7 @@ let
   kittyTemplate = ./templates/kitty-colors.conf;
   gtkTemplate = ./templates/gtk-colors.css;
   waybarTemplate = ./templates/waybar-colors.css;
+  quickshellTemplate = ./templates/quickshell-colors.json;
 
   templateDir = "${config.xdg.configHome}/matugen/templates";
 
@@ -43,18 +49,26 @@ let
     input_path = "${templateDir}/waybar-colors.css"
     output_path = "~/.config/waybar/colors.css"
     post_hook = "pkill -u $USER -SIGUSR2 waybar 2>/dev/null || true"
+
+    [templates.quickshell]
+    input_path = "${templateDir}/quickshell-colors.json"
+    output_path = "~/.config/quickshell/config/colors.json"
   '';
 
   wallpaperCycle = pkgs.writeShellScriptBin "wallpaper-cycle" (
-    lib.replaceStrings [
-      "@WALLPAPER_DIR@"
-      "@DEFAULT_WALLPAPER@"
-    ] [
-      wallpaperDir
-      defaultWallpaper
-    ] (builtins.readFile ./scripts/wallpaper-cycle.sh)
+    lib.replaceStrings
+      [
+        "@WALLPAPER_DIR@"
+        "@DEFAULT_WALLPAPER@"
+      ]
+      [
+        wallpaperDir
+        defaultWallpaper
+      ]
+      (builtins.readFile ./scripts/wallpaper-cycle.sh)
   );
-in {
+in
+{
   home.packages = with pkgs; [
     matugen
     jq
@@ -67,6 +81,7 @@ in {
     "matugen/templates/kitty-colors.conf".source = kittyTemplate;
     "matugen/templates/gtk-colors.css".source = gtkTemplate;
     "matugen/templates/waybar-colors.css".source = waybarTemplate;
+    "matugen/templates/quickshell-colors.json".source = quickshellTemplate;
   };
 
   systemd.user.services.matugen-init = {

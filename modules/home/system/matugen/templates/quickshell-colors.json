@@ -1,0 +1,20 @@
+{
+  "mode": "{{ mode }}",
+  "background": "{{ colors.background.default.hex }}",
+  "surface": "{{ colors.surface.default.hex }}",
+  "primary": "{{ colors.primary.default.hex }}",
+  "primaryText": "{{ colors.on_primary.default.hex }}",
+  "text": "{{ colors.on_background.default.hex }}",
+  "subtext": "{{ colors.outline.default.hex }}",
+  "error": "{{ colors.error.default.hex }}",
+  "custom": {
+    "black": "{{ colors.black.default.hex }}",
+    "red": "{{ colors.red.default.hex }}",
+    "green": "{{ colors.green.default.hex }}",
+    "yellow": "{{ colors.yellow.default.hex }}",
+    "blue": "{{ colors.blue.default.hex }}",
+    "magenta": "{{ colors.magenta.default.hex }}",
+    "cyan": "{{ colors.cyan.default.hex }}",
+    "white": "{{ colors.white.default.hex }}"
+  }
+}
