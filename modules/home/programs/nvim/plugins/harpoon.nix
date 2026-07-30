@@ -1,18 +1,55 @@
 {
-  programs.nixvim.plugins = {
-	harpoon = {
-	  enable = true;
+  programs.nixvim = {
+    plugins = {
+      harpoon = {
+        enable = true;
+        autoLoad = true;
+        enableTelescope = true;
+      };
+    };
 
-#	  keymaps = {
-#		addFile = "<leader>h";
-#		toggleQuickMenu = "<C-e>";
-#		navFile = {
-#		  "1" = "<C-h>";
-#		  "2" = "<C-t>";
-#		  "3" = "<C-n>";
-#		  "4" = "<C-s>";
-#		};
-#	  };
-	};
+    keymaps = [
+      {
+        mode = "n";
+        key = "<leader>a";
+        action.__raw = "function() require'harpoon':list():add() end";
+      }
+      {
+        mode = "n";
+        key = "<C-e>";
+        action.__raw = "function() require'harpoon'.ui:toggle_quick_menu(require'harpoon':list()) end";
+      }
+      {
+        mode = "n";
+        key = "<C-j>";
+        action.__raw = "function() require'harpoon':list():select(1) end";
+      }
+      {
+        mode = "n";
+        key = "<C-k>";
+        action.__raw = "function() require'harpoon':list():select(2) end";
+      }
+      {
+        mode = "n";
+        key = "<C-l>";
+        action.__raw = "function() require'harpoon':list():select(3) end";
+      }
+      {
+        mode = "n";
+        key = "<C-m>";
+        action.__raw = "function() require'harpoon':list():select(4) end";
+      }
+      {
+        mode = "n";
+        key = "<C-S-P>";
+        action.__raw = "function() require'harpoon':list():prev() end";
+      }
+      {
+        mode = "n";
+        key = "<C-S-N>";
+        action.__raw = "function() require'harpoon':list():next() end";
+      }
+    ];
+
   };
 }

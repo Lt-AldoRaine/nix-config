@@ -1,50 +1,52 @@
 { lib, ... }: {
   programs.nixvim = lib.mkMerge [
     { globals.mapLeader = ""; }
-{
-    opts = {
-      autoindent = true;
-      smartindent = true;
+    {
+      opts = {
+        autoindent = true;
+        smartindent = true;
 
-      shiftwidth = 2;
-      softtabstop = 2;
-      tabstop = 2;
-      scrolloff = 8;
+        shiftwidth = 2;
+        softtabstop = 2;
+        tabstop = 2;
+        expandtab = true;
 
-      clipboard = "unnamedplus";
+        clipboard = "unnamedplus";
 
-      cursorline = false;
+        cursorline = false;
 
-      swapfile = false;
-      backup = false;
+        swapfile = false;
+        backup = false;
 
-      pumheight = 15;
+        pumheight = 15;
 
-      hlsearch = true;
-      incsearch = true;
+        hlsearch = true;
+        incsearch = true;
 
-      mouse = "a";
+        mouse = "a";
 
-      number = true;
+        number = true;
 
-      relativenumber = true;
+        relativenumber = true;
 
-      breakindent = true;
+        breakindent = true;
 
-      undofile = true;
+        undofile = true;
 
-      signcolumn = "yes";
+        signcolumn = "yes";
 
-      ignorecase = true;
-      smartcase = true;
+        scrolloff = 8;
 
-      updatetime = 250;
-      timeoutlen = 300;
+        ignorecase = true;
+        smartcase = true;
 
-      termguicolors = true;
+        updatetime = 250;
+        timeoutlen = 300;
 
-      wrap = false;
-    };
+        termguicolors = true;
+
+        wrap = false;
+      };
     }
   ];
 }

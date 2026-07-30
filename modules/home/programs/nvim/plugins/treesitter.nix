@@ -6,19 +6,18 @@
 
     settings = {
       ensure_installed = [
-		"nix"
-		"go"
-		"python"
-		"javascript"
-		"c"
-		"rust"
-		"lua"
-		"markdown"
-		"json"
-		"toml"
-		"yaml"
-	  ];
-      indent.enable = true;
+        "nix"
+        "go"
+        "python"
+        "javascript"
+        "c"
+        "rust"
+        "lua"
+        "markdown"
+        "json"
+        "toml"
+        "yaml"
+      ];
 
       highlight = {
         enable = true;

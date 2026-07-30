@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 let
-  thunarPackages = with pkgs.xfce; [
+  thunarPackages = with pkgs; [
     thunar
     xfconf
     tumbler

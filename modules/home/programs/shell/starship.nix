@@ -1,12 +1,12 @@
 { lib, ... }: {
   # Jetpack preset (https://starship.rs/presets/jetpack) - uses the
-  # terminal's own ANSI color theme, so it stays in sync with wallust
+  # terminal's own ANSI color theme, so it stays in sync with matugen
   # automatically without needing hex color templating.
   #
   # Disable stylix's starship target: it injects a static
   # `palette`/`palettes.base16` table that would shadow ANSI names (like
   # "bright-yellow") with fixed hex values from the build-time theme,
-  # breaking wallust's live per-wallpaper recoloring.
+  # breaking matugen's live per-wallpaper recoloring.
   stylix.targets.starship.enable = false;
 
   programs.starship = lib.mkMerge [

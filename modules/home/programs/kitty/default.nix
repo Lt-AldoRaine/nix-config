@@ -1,6 +1,6 @@
 { lib, config, ... }: {
   # Kitty uses its own font instead of Stylix's global monospace font.
-  # Colors are unaffected either way - they come from wallust's
+  # Colors are unaffected either way - they come from matugen's
   # colors.conf, included last below, which always wins.
   stylix.targets.kitty.enable = false;
 
@@ -9,7 +9,7 @@
       enable = lib.mkDefault true;
       font = {
         name = "GohuFont 11 Nerd Font Mono";
-        size = 16;
+        size = 18;
       };
     }
     {
@@ -33,11 +33,5 @@
 
   gtk = {
     enable = lib.mkDefault true;
-    gtk3.extraCss = ''
-      @import url("file://${config.home.homeDirectory}/.config/gtk-3.0/colors.css");
-    '';
-    gtk4.extraCss = ''
-      @import url("file://${config.home.homeDirectory}/.config/gtk-4.0/colors.css");
-    '';
   };
 }
