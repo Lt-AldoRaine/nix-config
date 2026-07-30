@@ -22,10 +22,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim = {
-			url = "github:nix-community/nixvim";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
+    nixvim.url = "github:nix-community/nixvim";
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -40,6 +37,11 @@
 		nixarr.url = "github:rasmus-kirk/nixarr";
 
 		lanzaboote.url = "github:nix-community/lanzaboote/v1.1.0";
+
+		quickshell = {
+			url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
   };
 
   outputs = inputs@{ nixpkgs, flake-parts, ... }:

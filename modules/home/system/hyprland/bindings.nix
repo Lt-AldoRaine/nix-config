@@ -10,7 +10,7 @@ let
   execBinds = [
     {
       key = "E";
-      cmd = "${pkgs.xfce.thunar}/bin/thunar";
+      cmd = "${pkgs.thunar}/bin/thunar";
     }
     {
       key = "D";

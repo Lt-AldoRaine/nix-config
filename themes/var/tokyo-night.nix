@@ -2,12 +2,12 @@
   rounding = 4;
   gaps-in = 6;
   gaps-out = 8;
-  active-opacity = 0.97;
-  inactive-opacity = 0.88;
+  active-opacity = 0.98;
+  inactive-opacity = 0.96;
   blur = true;
   border-size = 3;
   animation-speed = "medium"; # "fast" | "medium" | "slow"
-  fetch = "neofetch"; # "nerdfetch" | "neofetch" | "pfetch" | "none"
+  fetch = "fastfetch"; 
 
   bar = {
     position = "top"; # "top" | "bottom"

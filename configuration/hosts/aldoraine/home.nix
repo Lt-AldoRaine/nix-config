@@ -7,7 +7,7 @@
     ../../../modules/home/system/waybar
     ../../../modules/home/system/hyprland
     ../../../modules/home/system/awww
-    ../../../modules/home/system/wallust
+    ../../../modules/home/system/matugen
     ../../../modules/home/system/waypaper
 
     # programs
@@ -17,7 +17,7 @@
     ../../../modules/home/programs/nvim
     ../../../modules/home/programs/thunar
     ../../../modules/home/programs/spicetify
-		../../../modules/home/programs/quickshell
+    ../../../modules/home/programs/quickshell
   ];
 
   home = {
@@ -27,8 +27,7 @@
     packages = with pkgs; [
       discord
       steam
-			alsa-scarlett-gui
-			scarlett2
+      fastfetch
 
       go
       git
@@ -44,6 +43,7 @@
       pandoc
       ripgrep
       firefox
+			quickshell
     ];
     stateVersion = "26.05";
   };

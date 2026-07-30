@@ -1,5 +1,5 @@
-# awww displays wallpapers; colors come from wallust at runtime.
-# The daemon just holds whatever image was last set (via wallust's
+# awww displays wallpapers; colors come from matugen at runtime.
+# The daemon just holds whatever image was last set (via matugen's
 # wallpaper-cycle script). ExecStartPost restores it after a crash-restart.
 { config, pkgs, ... }: {
   home.packages = [ pkgs.awww ];

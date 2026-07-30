@@ -1,18 +1,8 @@
-# Waybar replaces hyprpanel (now archived/unmaintained) as the top bar.
-# Bar/module accent colors come from wallust at runtime (patched into
-# ~/.config/waybar/colors.css, imported by style.css below) - see the
-# wallust module for the template + reload hook.
 { config, pkgs, ... }:
 let
   inherit (config.var.theme.bar) position;
-	inherit (config.var.theme) gaps-in gaps-out;
+  inherit (config.var.theme) gaps-in;
 
-  # Shared shell helper: render a 10-char block bar for a 0-100 percentage.
-  # Sourced (via string interpolation) at the top of every "usage" script
-  # below instead of duplicating the same four lines four times.
-  # NOTE: deliberately not using `tr`/`printf %*s` here - tr maps
-  # byte-by-byte, not char-by-char, so it mangles multi-byte UTF-8
-  # characters like these block glyphs. A plain loop is byte-safe.
   barFn = ''
     render_bar() {
       local pct=$1 width=10
@@ -27,25 +17,17 @@ let
     }
   '';
 
-  # wttr.in's "?format=" one-liner gives a compact "icon temp" string.
-  # Omitting a location makes it geolocate by public IP; swap in a city
-  # name here if that's inaccurate (config.var.location is a tz string
-  # like "America/Chicago", not something wttr.in accepts directly).
   weatherScript = pkgs.writeShellScript "waybar-weather" ''
     curl -s 'https://wttr.in/?format=%c+%t' || echo "N/A"
   '';
 
-  # Mullvad's CLI (already installed system-wide via
-  # services.mullvad-vpn.enable in modules/nixos/system/utils/default.nix)
-  # gives clean JSON: `mullvad status -j` -> {"state": "connected", ...}
-  # with state one of connected/connecting/disconnecting/disconnected.
-  # No on-click toggle wired here on purpose - left for you so a stray
-  # click can't kill the tunnel by accident.
   vpnScript = pkgs.writeShellScript "waybar-mullvad" ''
-    state="$(mullvad status -j 2>/dev/null | ${pkgs.jq}/bin/jq -r '.state // "disconnected"')"
+    status="$(mullvad status -j 2>/dev/null)"
+    state="$(echo "$status" | ${pkgs.jq}/bin/jq -r '.state // "disconnected"')"
     case "$state" in
       connected)
-        echo '{"text":" Connected","class":"connected"}' ;;
+        loc="$(echo "$status" | ${pkgs.jq}/bin/jq -r '.details.location | "\(.city), \(.country)"')"
+        echo "{\"text\":\" $loc\",\"tooltip\":\"Connected via $loc\",\"class\":\"connected\"}" ;;
       connecting|disconnecting)
         echo "{\"text\":\" $state\",\"class\":\"connecting\"}" ;;
       *)
@@ -53,8 +35,6 @@ let
     esac
   '';
 
-  # CPU usage as a block bar, sampled from /proc/stat over a short window
-  # (same idea as `top`: two snapshots, diff the idle/total ticks).
   cpuScript = pkgs.writeShellScript "waybar-cpu" ''
     ${barFn}
     read -r _ u1 n1 s1 i1 _ < /proc/stat
@@ -105,7 +85,8 @@ let
       echo '{"text":"","class":"normal","tooltip":"Microphone: unmuted"}'
     fi
   '';
-in {
+in
+{
   programs.waybar = {
     enable = true;
     systemd.enable = true;
@@ -114,12 +95,17 @@ in {
       layer = "top";
       inherit position;
       height = 34;
-      margin-top = if position == "top" then gaps-in * 2 else 0;
-			margin-bottom = if position == "top" then 0 else gaps-in * 2;
-      margin-left = gaps-out;
-      margin-right = gaps-out;
+      margin-top = 0;
+      margin-bottom = 0;
+      margin-left = gaps-in;
+      margin-right = gaps-in;
 
-      modules-left = [ "clock" "network" "bluetooth" "custom/vpn" ];
+      modules-left = [
+        "clock"
+        "network"
+        "bluetooth"
+        "custom/vpn"
+      ];
       modules-center = [ "hyprland/workspaces" ];
       modules-right = [
         "custom/cpu"
@@ -138,12 +124,12 @@ in {
 
       network = {
         format-wifi = "{icon} ";
+				format-ethernet = "{icon}";
+				format-disconnected = "{icon}";
 				format-icons = {
-						enabled = "󰖩";
-						disabled = "󰖪";
-					};
-        format-ethernet = "";
-        format-disconnected = "";
+					enabled = "󰖩";
+					disabled = "󰖪";
+				};
         tooltip-format-wifi = "{essid}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}";
         tooltip-format-ethernet = "{ifname}\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}";
       };
@@ -161,10 +147,16 @@ in {
         exec = "${vpnScript}";
         return-type = "json";
         interval = 5;
-        tooltip = false;
+        tooltip = true;
       };
 
-      "hyprland/workspaces".format = "{icon}";
+      "hyprland/workspaces" = {
+        format = "{icon}";
+        persistent-workspaces = {
+          "*" = [ 1 2 3 4 5 ];
+        };
+        on-click = "activate";
+      };
 
       "custom/cpu" = {
         exec = "${cpuScript}";
@@ -206,78 +198,83 @@ in {
     };
 
     style = ''
-      @import "colors.css";
+            @import "colors.css";
 
-      * {
-        font-family: "JetBrainsMono Nerd Font";
-        font-size: 14px;
-      }
+            * {
+              font-family: "JetBrainsMono Nerd Font";
+              font-size: 14px;
+            }
 
-      window#waybar {
-        background: @background;
-        color: @foreground;
-      }
+            window#waybar {
+              background: transparent;
+              color: @on_background;
+            }
 
-      /* === Bordered pill look, shared by every module container === */
-      #clock,
-      #network,
-      #bluetooth,
-      #custom-vpn,
-      #custom-cpu,
-      #custom-memory,
-      #custom-weather,
-      #tray,
-      #custom-microphone,
-      #custom-volume {
-        padding: 6px 12px;
-        margin: 6px 6px;
-        background-color: @hover;
-        border: 2px solid @border;
-        border-radius: 4px;
-        color: @foreground;
-      }
+            /* === Bordered pill look, shared by every module container === */
+            #clock,
+            #network,
+            #bluetooth,
+            #custom-vpn,
+            #custom-cpu,
+            #custom-memory,
+            #custom-weather,
+            #tray,
+            #custom-microphone,
+            #custom-volume {
+              padding: 6px 12px;
+              margin: 6px 6px;
+              background-color: @background;
+              border: 2px solid @primary;
+              border-radius: 4px;
+              color: @on_background;
+            }
 
-      /* === Workspaces === */
-      #workspaces {
-        background-color: transparent;
-        padding-left: 8px;
-      }
+            /* === Workspaces === */
+            #workspaces {
+              background-color: @background;
+              padding-left: 8px;
+              border-radius: 4px;
+              margin: 6px 6px;
+              border: 2px solid @primary;
+            }
 
-      #workspaces button {
-        all: initial;
-        min-width: 0;
-        padding: 6px 6px;
-        margin: 6px 3px;
-        border-radius: 4px;
-        background-color: @hover;
-        color: @foreground;
-      }
+            #workspaces button {
+              all: initial;
+              min-width: 24px;
+              min-height: 24px;
+              padding: 0;
+              margin: 6px 1px;
+              border-radius: 0;
+              background-color: @background;
+              color: @on_background;
+              font-weight: bold;
+            }
 
-      #workspaces button.active {
-        color: @background;
-        background-color: @accent;
-      }
+            #workspaces button.active {
+              color: @on_primary;
+              background-color: @primary;
+            }
 
-      /* === Status colors (connected/muted/disconnected states) === */
-      #custom-vpn.disconnected,
-      #network.disconnected,
-      #custom-volume.muted,
-      #custom-microphone.muted {
-        border-color: @warn;
-        color: @warn;
-      }
+            /* === Status colors (connected/muted/disconnected states) === */
+            #custom-vpn.disconnected,
+            #network.disconnected,
+            #custom-volume.muted,
+            #custom-microphone.muted {
+              border-color: @error;
+              color: @error;
+            }
 
-      #custom-vpn.connected {
-        border-color: @accent;
-        color: @accent;
-      }
+            #custom-vpn.connected {
+              border-color: @secondary;
+              color: @secondary;
+            }
 
-      /* === Tooltips === */
-      tooltip {
-        background-color: @background;
-        border: 1px solid @border;
-        color: @foreground;
-      }
+            /* === Tooltips === */
+            tooltip {
+              background-color: @background;
+              border: 1px solid @primary;
+              color: @on_background;
+            }
     '';
   };
 }

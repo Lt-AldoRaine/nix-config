@@ -40,7 +40,6 @@ let
   ];
 
   autostartCmds = [
-    "hyprctl setcursor Bibata-ModernClassic 22"
     "solaar -w 'hide'"
   ];
 in
@@ -78,21 +77,21 @@ in
     package = inputs.hyprland.packages."${pkgs.system}".hyprland;
 
     extraConfig = ''
-      local ok, wallustColors = pcall(require, "colors")
-      if ok and wallustColors then
+      local ok, themeColors = pcall(require, "colors")
+      if ok and themeColors then
         hl.config({
           general = {
-            ["col.active_border"] = wallustColors.active_border,
-            ["col.inactive_border"] = wallustColors.inactive_border,
+            ["col.active_border"] = themeColors.active_border,
+            ["col.inactive_border"] = themeColors.inactive_border,
           },
           misc = {
-            background_color = wallustColors.background_color,
+            background_color = themeColors.background_color,
           },
           group = {
-            ["col.border_active"] = wallustColors.border_active,
-            ["col.border_inactive"] = wallustColors.border_inactive,
-            ["col.border_locked_active"] = wallustColors.border_locked_active,
-            ["col.border_locked_inactive"] = wallustColors.border_locked_inactive,
+            ["col.border_active"] = themeColors.border_active,
+            ["col.border_inactive"] = themeColors.border_inactive,
+            ["col.border_locked_active"] = themeColors.border_locked_active,
+            ["col.border_locked_inactive"] = themeColors.border_locked_inactive,
           },
         })
       end

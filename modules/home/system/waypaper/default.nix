@@ -1,14 +1,10 @@
-# waypaper is just a thumbnail-grid picker UI here (backend = none). Once a
-# wallpaper is selected, its post_command hands off to wallpaper-cycle --set,
-# which runs the same awww/wallust/hyprpanel pipeline as the old cycle hotkey
-# (see the wallust module for wallpaper-cycle itself).
 { config, pkgs, ... }:
 let
   wallpaperDir = "${config.var.configDirectory}/themes/style/wallpapers";
 
   waypaperConfig = pkgs.writeText "waypaper-config.ini" ''
     [Settings]
-    backend = awww
+    backend = none
     folder = ${wallpaperDir}
     fill = fill
     sort = name

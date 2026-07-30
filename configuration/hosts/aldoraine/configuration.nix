@@ -26,5 +26,16 @@
   home-manager.users."${config.var.username}" = import ./home.nix;
 	programs.hyprland.enable = true;
 
+  programs.ssh = {
+    extraConfig = ''
+      Host homelab
+        Hostname 192.168.2.2
+        Port 22 
+        User connor
+        IdentityFile ~/.ssh/computa
+        SetEnv TERM=xterm-256color
+    '';
+  };
+
   system.stateVersion = "26.05";
 }

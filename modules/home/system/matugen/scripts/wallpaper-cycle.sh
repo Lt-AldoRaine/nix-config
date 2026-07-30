@@ -45,7 +45,7 @@ apply_wallpaper() {
   local path="$1"
   wait_for_awww
   awww img "$path" --transition-type grow --transition-fps 60
-  wallust run "$path"
+  matugen image "$path" --source-color-index 0
 }
 
 current_index=0
