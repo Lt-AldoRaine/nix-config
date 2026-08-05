@@ -14,6 +14,7 @@
 		../../../modules/nixos/system/home-manager/default.nix
 		../../../modules/nixos/system/systemd-boot/default.nix
 		../../../modules/nixos/system/network-manager/default.nix
+		../../../modules/nixos/system/greetd/default.nix
     ../../../modules/nixos/system/xdg-portal/default.nix
 		../../../modules/nixos/system/nvidia/default.nix
 

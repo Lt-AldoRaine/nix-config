@@ -6,13 +6,19 @@
     settings = {
       default_session = {
         command =
-          "${pkgs.greetd.tuigreet}/bin/tuigreet --remember --asterisks --container-padding 2 --time --time-format '%I:%M %p | %a • %h | %F' --cmd Hyprland";
+          "${pkgs.tuigreet}/bin/tuigreet --remember --asterisks --container-padding 2 --time --time-format '%I:%M %p | %a • %h | %F' --cmd Hyprland";
         user = "greeter";
       };
     };
   };
 
-  environment.systemPackages = with pkgs; [ greetd.tuigreet ];
+  environment.systemPackages = with pkgs; [ tuigreet ];
+
+  # services.xserver.enable (needed elsewhere for keyboard layout) pulls in
+  # lightdm by default when no display manager is picked, which fights
+  # greetd for the display-manager.service unit and hides the tuigreet
+  # prompt on boot.
+  services.xserver.displayManager.lightdm.enable = false;
 
   # this is a life saver.
   # literally no documentation about this anywhere.
