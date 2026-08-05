@@ -22,11 +22,19 @@ let
     }
     {
       key = "SPACE";
-      cmd = "wofi";
+      cmd = "qs ipc call launcher toggle";
     }
     {
       key = "RETURN";
       cmd = "kitty";
+    }
+    {
+      key = "N";
+      cmd = "qs ipc call notificationcenter toggle";
+    }
+    {
+      key = "S";
+      cmd = "qs ipc call quicksettings toggle";
     }
   ];
 
@@ -104,6 +112,8 @@ in execEntries ++ [
   (mkBind "${mod} + Q" hlLib.dsp.windowClose)
   (mkBind "${mod} + F" (hlLib.dsp.windowFullscreen "maximized"))
   (mkBind "${mod} + SHIFT + F" (hlLib.dsp.windowFullscreen null))
-  (mkBind "${mod} + SHIFT + W" (hlLib.dsp.exec "waypaper"))
+  (mkBind "${mod} + SHIFT + W" (hlLib.dsp.exec "qs ipc call wallpaper toggle"))
+  (mkBind "${mod} + SHIFT + E" (hlLib.dsp.exec "qs ipc call logoutscreen toggle"))
+  (mkBind "${mod} + CTRL + L" (hlLib.dsp.exec "qs ipc call lockscreen lock"))
 ] ++ focusEntries ++ moveWindowEntries ++ resizeEntries ++ workspaceEntries
 ++ mouseEntries
