@@ -6,7 +6,7 @@
 }:
 let
   wallpaperDir = "${config.var.configDirectory}/themes/style/wallpapers";
-  defaultWallpaper = "${wallpaperDir}/Lady.png";
+  defaultWallpaper = "${wallpaperDir}/Enfield.gif";
 
   hyprlandTemplate = ./templates/hyprland-colors.lua;
   kittyTemplate = ./templates/kitty-colors.conf;
