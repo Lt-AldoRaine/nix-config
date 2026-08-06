@@ -29,7 +29,7 @@ index_for_path() {
 }
 
 wait_for_awww() {
-  local tries=20
+  local tries=2
   while ((tries > 0)); do
     if awww query >/dev/null 2>&1; then
       return 0
@@ -38,7 +38,7 @@ wait_for_awww() {
     tries=$((tries - 1))
   done
   echo "awww-daemon IPC not ready after waiting; proceeding anyway" >&2
-  return 1
+  return 0
 }
 
 apply_wallpaper() {

@@ -84,10 +84,14 @@ in
     "matugen/templates/quickshell-colors.json".source = quickshellTemplate;
   };
 
+  # Runs after the session is up so a slow/failed matugen cannot block login.
   systemd.user.services.matugen-init = {
     Unit = {
       Description = "Apply matugen colorscheme on login";
-      After = [ "awww-daemon.service" ];
+      After = [
+        "graphical-session.target"
+        "awww-daemon.service"
+      ];
       Wants = [ "awww-daemon.service" ];
     };
     Service = {
@@ -96,7 +100,7 @@ in
       ExecStart = "${wallpaperCycle}/bin/wallpaper-cycle --init";
     };
     Install = {
-      WantedBy = [ config.wayland.systemd.target ];
+      WantedBy = [ "graphical-session.target" ];
     };
   };
 }
