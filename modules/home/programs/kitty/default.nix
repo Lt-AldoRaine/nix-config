@@ -8,7 +8,7 @@
     {
       enable = lib.mkDefault true;
       font = {
-        name = "GohuFont 11 Nerd Font Mono";
+        name = "FiraCode Nerd Font Mono";
         size = 18;
       };
     }
