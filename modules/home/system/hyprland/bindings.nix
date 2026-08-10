@@ -4,8 +4,19 @@ let
 
   mod = "SUPER";
 
-  mkBind = keys: dispatcher: { _args = [ keys dispatcher ]; };
-  mkBindOpts = keys: dispatcher: opts: { _args = [ keys dispatcher opts ]; };
+  mkBind = keys: dispatcher: {
+    _args = [
+      keys
+      dispatcher
+    ];
+  };
+  mkBindOpts = keys: dispatcher: opts: {
+    _args = [
+      keys
+      dispatcher
+      opts
+    ];
+  };
 
   execBinds = [
     {
@@ -27,14 +38,6 @@ let
     {
       key = "RETURN";
       cmd = "kitty";
-    }
-    {
-      key = "N";
-      cmd = "qs ipc call notificationcenter toggle";
-    }
-    {
-      key = "S";
-      cmd = "qs ipc call quicksettings toggle";
     }
   ];
 
@@ -80,40 +83,48 @@ let
     }
   ];
 
-  execEntries =
-    map (b: mkBind "${mod} + ${b.key}" (hlLib.dsp.exec b.cmd)) execBinds;
+  execEntries = map (b: mkBind "${mod} + ${b.key}" (hlLib.dsp.exec b.cmd)) execBinds;
 
-  focusEntries =
-    map (b: mkBind "${mod} + ${b.key}" (hlLib.dsp.focus b.dir)) directions;
+  focusEntries = map (b: mkBind "${mod} + ${b.key}" (hlLib.dsp.focus b.dir)) directions;
 
-  moveWindowEntries = map
-    (b: mkBind "${mod} + SHIFT + ${b.key}" (hlLib.dsp.windowMoveDirection b.dir))
-    directions;
+  moveWindowEntries = map (
+    b: mkBind "${mod} + SHIFT + ${b.key}" (hlLib.dsp.windowMoveDirection b.dir)
+  ) directions;
 
-  resizeEntries = map
-    (b: mkBind "${mod} + ALT + ${b.key}" (hlLib.dsp.windowResizeRelative b.x b.y))
-    resizeBinds;
+  resizeEntries = map (
+    b: mkBind "${mod} + ALT + ${b.key}" (hlLib.dsp.windowResizeRelative b.x b.y)
+  ) resizeBinds;
 
-  workspaceEntries = lib.flatten (map (i:
-    let
-      ws = i + 1;
-      keys = "${mod} + code:1${toString i}";
-      shiftKeys = "${mod} + SHIFT + code:1${toString i}";
-    in [
-      (mkBind keys (hlLib.dsp.focusWorkspace ws))
-      (mkBind shiftKeys (hlLib.dsp.windowMoveWorkspace ws))
-    ]) (lib.range 0 8));
+  workspaceEntries = lib.flatten (
+    map (
+      i:
+      let
+        ws = i + 1;
+        keys = "${mod} + code:1${toString i}";
+        shiftKeys = "${mod} + SHIFT + code:1${toString i}";
+      in
+      [
+        (mkBind keys (hlLib.dsp.focusWorkspace ws))
+        (mkBind shiftKeys (hlLib.dsp.windowMoveWorkspace ws))
+      ]
+    ) (lib.range 0 8)
+  );
 
   mouseEntries = [
     (mkBindOpts "${mod} + mouse:272" hlLib.dsp.windowDrag { mouse = true; })
     (mkBindOpts "${mod} + R" hlLib.dsp.windowResize { mouse = true; })
   ];
-in execEntries ++ [
+in
+execEntries
+++ [
   (mkBind "${mod} + Q" hlLib.dsp.windowClose)
   (mkBind "${mod} + F" (hlLib.dsp.windowFullscreen "maximized"))
   (mkBind "${mod} + SHIFT + F" (hlLib.dsp.windowFullscreen null))
   (mkBind "${mod} + SHIFT + W" (hlLib.dsp.exec "qs ipc call wallpaper toggle"))
-  (mkBind "${mod} + SHIFT + E" (hlLib.dsp.exec "qs ipc call logoutscreen toggle"))
-  (mkBind "${mod} + CTRL + L" (hlLib.dsp.exec "qs ipc call lockscreen lock"))
-] ++ focusEntries ++ moveWindowEntries ++ resizeEntries ++ workspaceEntries
+  (mkBind "${mod} + CTRL + L" (hlLib.dsp.exec "qylock-lock"))
+]
+++ focusEntries
+++ moveWindowEntries
+++ resizeEntries
+++ workspaceEntries
 ++ mouseEntries
