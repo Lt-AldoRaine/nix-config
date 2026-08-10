@@ -3,7 +3,24 @@ set -euo pipefail
 
 WALLPAPER_DIR="@WALLPAPER_DIR@"
 DEFAULT_WALLPAPER="@DEFAULT_WALLPAPER@"
-STATE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-index"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/wallpaper-path.txt"
+LEGACY_STATE="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-index"
+
+apply_wallpaper() {
+  local path="$1"
+  mkdir -p "$(dirname "$STATE_FILE")"
+  printf '%s\n' "$path" >"$STATE_FILE"
+  case "${path,,}" in
+    *.gif) awww img "$path" --transition-type fade --transition-duration 0.45 & ;;
+  esac
+  matugen image "$path" --source-color-index 0 -q &
+}
+
+if [[ "${1:-}" == "--set" ]]; then
+  selected="${2:?"--set requires a wallpaper path"}"
+  apply_wallpaper "$selected"
+  exit 0
+fi
 
 mapfile -t WALLPAPERS < <(
   find "$WALLPAPER_DIR" -maxdepth 1 -type f \( \
@@ -28,38 +45,19 @@ index_for_path() {
   return 1
 }
 
-wait_for_awww() {
-  local tries=2
-  while ((tries > 0)); do
-    if awww query >/dev/null 2>&1; then
-      return 0
-    fi
-    sleep 0.5
-    tries=$((tries - 1))
-  done
-  echo "awww-daemon IPC not ready after waiting; proceeding anyway" >&2
-  return 0
-}
-
-apply_wallpaper() {
-  local path="$1"
-  wait_for_awww
-  awww img "$path" --transition-type grow --transition-fps 60
-  matugen image "$path" --source-color-index 0
-}
-
 current_index=0
 if [[ -f "$STATE_FILE" ]]; then
-  current_index="$(cat "$STATE_FILE")"
-fi
-
-if [[ "${1:-}" == "--set" ]]; then
-  selected="${2:?"--set requires a wallpaper path"}"
-  if matched_index="$(index_for_path "$selected")"; then
-    echo "$matched_index" >"$STATE_FILE"
+  state="$(cat "$STATE_FILE")"
+  if matched_index="$(index_for_path "$state")"; then
+    current_index="$matched_index"
   fi
-  apply_wallpaper "$selected"
-  exit 0
+elif [[ -f "$LEGACY_STATE" ]]; then
+  state="$(cat "$LEGACY_STATE")"
+  if [[ "$state" =~ ^[0-9]+$ ]]; then
+    current_index="$state"
+  elif matched_index="$(index_for_path "$state")"; then
+    current_index="$matched_index"
+  fi
 fi
 
 if [[ "${1:-}" == "--init" ]]; then
@@ -71,5 +69,4 @@ else
 fi
 
 selected="${WALLPAPERS[$current_index]}"
-echo "$current_index" >"$STATE_FILE"
 apply_wallpaper "$selected"

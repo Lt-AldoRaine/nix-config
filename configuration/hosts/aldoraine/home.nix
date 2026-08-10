@@ -4,11 +4,11 @@
 
     # system
     ../../../modules/home/system/wofi
-    ../../../modules/home/system/waybar
+    # ../../../modules/home/system/waybar
     ../../../modules/home/system/hyprland
     ../../../modules/home/system/awww
     ../../../modules/home/system/matugen
-    ../../../modules/home/system/waypaper
+    # ../../../modules/home/system/waypaper
 
     # programs
     ../../../modules/home/programs/git

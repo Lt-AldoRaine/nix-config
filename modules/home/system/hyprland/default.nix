@@ -70,7 +70,7 @@ in
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
-    systemd.enable = true;
+    systemd.enable = false;
 
     configType = "lua";
 
@@ -165,21 +165,18 @@ in
           pin = true;
           center = true;
         }
-        {
-          name = "waypaper-modal";
-          match = {
-            class = "^(waypaper)$";
-          };
-          tag = "+modal";
-          size = "900 650";
-        }
-
       ];
 
       layer_rule = [
         {
           match = {
             namespace = "launcher";
+          };
+          no_anim = true;
+        }
+        {
+          match = {
+            namespace = "wallpaper";
           };
           no_anim = true;
         }
