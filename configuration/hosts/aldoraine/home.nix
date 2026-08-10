@@ -43,6 +43,7 @@
       pandoc
       ripgrep
       firefox
+      playerctl
 			quickshell
     ];
     stateVersion = "26.05";
