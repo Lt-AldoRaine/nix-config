@@ -42,6 +42,11 @@
 			url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+
+		qylock = {
+			url = "github:Darkkal44/qylock";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
   };
 
   outputs = inputs@{ nixpkgs, flake-parts, ... }:
