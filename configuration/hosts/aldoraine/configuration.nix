@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, pkgs, ... }: {
   imports = [
 		#services
 		../../../modules/nixos/services/audio/default.nix
@@ -14,9 +14,9 @@
 		../../../modules/nixos/system/home-manager/default.nix
 		../../../modules/nixos/system/systemd-boot/default.nix
 		../../../modules/nixos/system/network-manager/default.nix
-		../../../modules/nixos/system/greetd/default.nix
     ../../../modules/nixos/system/xdg-portal/default.nix
 		../../../modules/nixos/system/nvidia/default.nix
+    ../../../modules/nixos/system/sddm/default.nix
 
     ../../../themes/style/tokyo-night.nix
 
@@ -25,7 +25,10 @@
   ];
 
   home-manager.users."${config.var.username}" = import ./home.nix;
-	programs.hyprland.enable = true;
+	programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+  };
 
   programs.ssh = {
     extraConfig = ''
