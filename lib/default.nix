@@ -9,6 +9,7 @@ let
     inputs.home-manager.nixosModules.home-manager
     inputs.nixarr.nixosModules.default
     inputs.lanzaboote.nixosModules.lanzaboote
+    inputs.qylock.nixosModules.default
 
   ];
 
@@ -30,7 +31,7 @@ let
       inputs.nixpkgs.lib.nixosSystem {
         inherit (spec) system;
         modules = spec.modules;
-        specialArgs = { inherit inputs; };
+        specialArgs = { inherit inputs; inherit fonts; };
       }
     ) hosts;
 
@@ -54,6 +55,7 @@ let
     ) wanted;
 
   monitoring = import ./monitoring { inherit lib; };
+  fonts = import ./fonts { inherit lib; };
 in
 {
   inherit
@@ -62,5 +64,6 @@ in
     mkNixosConfigurations
     collectModules
     monitoring
+    fonts
     ;
 }
