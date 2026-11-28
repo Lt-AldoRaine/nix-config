@@ -5,11 +5,10 @@ let
       nixpkgs.overlays = [ inputs.nur.overlays.default ];
       _module.args = { inherit inputs; };
     }
-    inputs.stylix.nixosModules.stylix
     inputs.home-manager.nixosModules.home-manager
     inputs.nixarr.nixosModules.default
     inputs.lanzaboote.nixosModules.lanzaboote
-    inputs.qylock.nixosModules.default
+    # inputs.qylock.nixosModules.default
 
   ];
 

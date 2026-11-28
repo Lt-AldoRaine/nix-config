@@ -11,8 +11,6 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    stylix.url = "github:danth/stylix";
-
     hyprland.url = "github:hyprwm/Hyprland";
 
     apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
@@ -43,10 +41,6 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		qylock = {
-			url = "github:Darkkal44/qylock";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
   };
 
   outputs = inputs@{ nixpkgs, flake-parts, ... }:
