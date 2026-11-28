@@ -21,6 +21,7 @@
     ../../../modules/home/programs/thunar
     ../../../modules/home/programs/spicetify
     ../../../modules/home/programs/quickshell
+    ../../../modules/home/programs/easyeffects
   ];
 
   home = {
@@ -29,17 +30,19 @@
 
     packages = with pkgs; [
       discord
-      steam
       fastfetch
+      scarlett2
 
       runelite
       bolt-launcher
+      polymc
 
       go
       git
       nodejs
       python3
 			cursor-cli
+      code-cursor
 
       libation
       zip
