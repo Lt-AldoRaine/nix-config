@@ -1,5 +1,9 @@
 { pkgs, ... }: {
-  environment.systemPackages = with pkgs; [ noisetorch ];
+  environment.systemPackages = with pkgs; [
+    noisetorch
+    pavucontrol
+    pulseaudio # pactl; talks to pipewire-pulse, does not start PulseAudio
+  ];
 
   security.rtkit.enable = true;
   services.pulseaudio.enable = false;
@@ -9,7 +13,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # JACK via PipeWire makes 32-bit Steam/SDL SIGSEGV and wedges Discord's Pulse client.
+    jack.enable = false;
     wireplumber = {
       enable = true;
       extraConfig = {
