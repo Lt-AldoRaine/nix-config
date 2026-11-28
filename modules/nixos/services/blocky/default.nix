@@ -37,32 +37,34 @@ in {
       blocking = {
         allowlists = {
           whitelist = [
-            "collegeboard.org"
-            "*.collegeboard.org"
-            "*.local"
-            "local"
-						"sdk.split.io"
-						"cdn.split.io"
+            ''
+              collegeboard.org
+              *.collegeboard.org
+              *.local
+              local
+              sdk.split.io
+              cdn.split.io
+            ''
           ];
         };
 
         denylists = {
           ads = [
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.txt"
-						"https://adaway.org/hosts.txt"
-						"https://v.firebog.net/hosts/AdguardDNS.txt"
+            "https://adaway.org/hosts.txt"
+            "https://v.firebog.net/hosts/AdguardDNS.txt"
           ];
           threats = [
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.txt"
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/dyndns.txt"
           ];
 
-					trackers = [
-						"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.apple.txt"
-						"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.samsung.txt"
-						"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.lgwebos.txt"
-						"https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.amazon.txt"
-					];
+          trackers = [
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.apple.txt"
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.samsung.txt"
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.lgwebos.txt"
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/native.amazon.txt"
+          ];
 
           fakenews = [
             "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-only/hosts"
@@ -73,11 +75,9 @@ in {
           adult = [
             "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
           ];
-
         };
 
-        clientGroupsBlock.default = [ "ads" "adult" "fakenews" "gambling" "trackers"  "threats" ];
-				# clientGroupsAllow.default = [ "whitelist" ];
+        clientGroupsBlock.default = [ "ads" "adult" "fakenews" "gambling" "trackers" "threats" "whitelist" ];
       };
     };
   };
