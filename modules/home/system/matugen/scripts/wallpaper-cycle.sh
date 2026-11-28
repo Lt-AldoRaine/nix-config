@@ -13,7 +13,7 @@ apply_wallpaper() {
   case "${path,,}" in
     *.gif) awww img "$path" --transition-type fade --transition-duration 0.45 & ;;
   esac
-  matugen image "$path" --source-color-index 0 -q &
+  matugen image "$path" --mode dark --source-color-index 0 -q &
 }
 
 if [[ "${1:-}" == "--set" ]]; then

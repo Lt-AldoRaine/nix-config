@@ -1,4 +1,9 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  qt5Dark = "${pkgs.libsForQt5.qt5ct}/share/qt5ct/colors/darker.conf";
+  qt6Dark = "${pkgs.qt6Packages.qt6ct}/share/qt6ct/colors/darker.conf";
+in
+{
   home.packages = with pkgs; [
     libsForQt5.qt5ct
     qt6Packages.qt6ct
@@ -11,9 +16,16 @@
     style.name = "breeze";
   };
 
+  # Breeze picks its palette from kdeglobals outside Plasma.
+  xdg.configFile."kdeglobals".text = ''
+    [General]
+    ColorScheme=BreezeDark
+  '';
+
   xdg.configFile."qt5ct/qt5ct.conf".text = ''
     [Appearance]
-    custom_palette=false
+    color_scheme_path=${qt5Dark}
+    custom_palette=true
     standard_dialogs=default
     style=Breeze
 
@@ -24,7 +36,8 @@
 
   xdg.configFile."qt6ct/qt6ct.conf".text = ''
     [Appearance]
-    custom_palette=false
+    color_scheme_path=${qt6Dark}
+    custom_palette=true
     standard_dialogs=default
     style=Breeze
 

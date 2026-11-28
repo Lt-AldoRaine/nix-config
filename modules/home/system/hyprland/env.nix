@@ -22,12 +22,13 @@ let
     "WLR_RENDERER,vulkan"
     "WLR_NO_HARDWARE_CURSORS,1"
     "XDG_SESSION_TYPE,wayland"
-    "SDL_VIDEODRIVER,wayland"
+    "SDL_VIDEODRIVER,wayland,x11"
     "CLUTTER_BACKEND,wayland"
     "XCURSOR_THEME,Bibata-Modern-Ice"
     "XCURSOR_SIZE,24"
     "HYPRCURSOR_THEME,Bibata-Modern-Ice"
     "HYPRCURSOR_SIZE,24"
+    "GTK_THEME,adw-gtk3-dark"
   ];
 
   splitFirst = s:

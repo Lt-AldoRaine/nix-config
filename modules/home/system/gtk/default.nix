@@ -1,6 +1,8 @@
 { pkgs, ... }: {
   home.packages = [ pkgs.adw-gtk3 ];
 
+  home.sessionVariables.GTK_THEME = "adw-gtk3-dark";
+
   gtk = {
     enable = true;
     theme = {
@@ -16,12 +18,18 @@
       name = "GoogleSansCode Nerd Font";
       size = 14;
     };
-    gtk3.extraCss = ''
-      @import url("colors.css");
-    '';
-    gtk4.extraCss = ''
-      @import url("colors.css");
-    '';
+    gtk3 = {
+      extraConfig.gtk-application-prefer-dark-theme = 1;
+      extraCss = ''
+        @import url("colors.css");
+      '';
+    };
+    gtk4 = {
+      extraConfig.gtk-application-prefer-dark-theme = 1;
+      extraCss = ''
+        @import url("colors.css");
+      '';
+    };
   };
 
   # Prefer dark variant for libadwaita / GTK4 apps.
