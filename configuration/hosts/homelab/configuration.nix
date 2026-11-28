@@ -16,7 +16,7 @@
 
     # system
     ../../../modules/nixos/system/nix/default.nix
-    ../../../modules/nixos/system/fonts/default.nix
+    ../../../modules/nixos/system/fonts.nix
     ../../../modules/nixos/system/users/default.nix
     ../../../modules/nixos/system/utils/default.nix
     ../../../modules/nixos/system/timezone/default.nix
@@ -26,8 +26,6 @@
 
     # agenix
     inputs.agenix.nixosModules.age
-
-    ../../../themes/style/gruv.nix
 
     ./hardware-configuration.nix
     ./variables.nix

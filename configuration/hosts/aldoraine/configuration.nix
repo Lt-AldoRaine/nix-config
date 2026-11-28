@@ -7,7 +7,7 @@
 
 		#system
 		../../../modules/nixos/system/nix/default.nix
-		../../../modules/nixos/system/fonts/default.nix
+		../../../modules/nixos/system/fonts.nix
 		../../../modules/nixos/system/users/default.nix
 		../../../modules/nixos/system/utils/default.nix
 		../../../modules/nixos/system/timezone/default.nix
@@ -17,8 +17,6 @@
     ../../../modules/nixos/system/xdg-portal/default.nix
 		../../../modules/nixos/system/nvidia/default.nix
     ../../../modules/nixos/system/sddm/default.nix
-
-    ../../../themes/style/tokyo-night.nix
 
     ./hardware-configuration.nix
     ./variables.nix
