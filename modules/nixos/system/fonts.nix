@@ -1,4 +1,4 @@
-{ pkgs, fonts, inputs, ... }:
+{ pkgs, fonts, ... }:
 let
   googlesans-code-nerd = fonts.mkGoogleSansCodeNerd pkgs;
 in
@@ -13,7 +13,6 @@ in
       nerd-fonts.jetbrains-mono
       nerd-fonts.gohufont
       googlesans-code-nerd
-      inputs.apple-fonts.packages.${pkgs.system}.sf-pro-nerd
     ];
 
     # Keep this false so we control the set explicitly above. The important

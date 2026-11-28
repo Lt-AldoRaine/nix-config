@@ -79,33 +79,6 @@
           <family>Noto Color Emoji</family>
         </edit>
       </match>
-
-      <match target="pattern">
-        <test qual="any" name="family"><string>SFProDisplay Nerd Font</string></test>
-        <edit name="family" mode="append" binding="weak">
-          <family>Symbols Nerd Font</family>
-          <family>Noto Sans</family>
-          <family>Noto Color Emoji</family>
-        </edit>
-      </match>
-
-      <match target="pattern">
-        <test qual="any" name="family"><string>SF Pro Display Nerd Font</string></test>
-        <edit name="family" mode="append" binding="weak">
-          <family>Symbols Nerd Font</family>
-          <family>Noto Sans</family>
-          <family>Noto Color Emoji</family>
-        </edit>
-      </match>
-
-      <match target="pattern">
-        <test qual="any" name="family"><string>SFPro Nerd Font</string></test>
-        <edit name="family" mode="append" binding="weak">
-          <family>Symbols Nerd Font</family>
-          <family>Noto Sans</family>
-          <family>Noto Color Emoji</family>
-        </edit>
-      </match>
     </fontconfig>
   '';
 }

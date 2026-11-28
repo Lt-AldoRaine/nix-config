@@ -9,11 +9,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    polymc = {
+      url = "github:PolyMC/PolyMC";
+    };
+
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     hyprland.url = "github:hyprwm/Hyprland";
-
-    apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
 
     nur = {
       url = "github:nix-community/NUR";

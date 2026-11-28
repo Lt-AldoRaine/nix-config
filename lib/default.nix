@@ -2,7 +2,7 @@
 let
   baseModules = [
     {
-      nixpkgs.overlays = [ inputs.nur.overlays.default ];
+      nixpkgs.overlays = [ inputs.nur.overlays.default inputs.polymc.overlay ];
       _module.args = { inherit inputs; };
     }
     inputs.home-manager.nixosModules.home-manager
