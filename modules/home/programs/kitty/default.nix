@@ -1,9 +1,5 @@
-{ lib, config, ... }: {
-  # Kitty uses its own font instead of Stylix's global monospace font.
-  # Colors are unaffected either way - they come from matugen's
-  # colors.conf, included last below, which always wins.
-  stylix.targets.kitty.enable = false;
-
+{ lib, ... }: {
+  # Kitty uses its own font. Colors come from matugen's colors.conf.
   programs.kitty = lib.mkMerge [
     {
       enable = lib.mkDefault true;
@@ -30,8 +26,4 @@
       };
     }
   ];
-
-  gtk = {
-    enable = lib.mkDefault true;
-  };
 }
