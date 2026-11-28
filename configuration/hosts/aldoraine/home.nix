@@ -8,6 +8,9 @@
     ../../../modules/home/system/hyprland
     ../../../modules/home/system/awww
     ../../../modules/home/system/matugen
+    ../../../modules/home/system/cursor
+    ../../../modules/home/system/gtk
+    ../../../modules/home/system/qt
     # ../../../modules/home/system/waypaper
 
     # programs
@@ -28,6 +31,9 @@
       discord
       steam
       fastfetch
+
+      runelite
+      bolt-launcher
 
       go
       git
