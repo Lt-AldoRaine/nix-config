@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, lib, ... }: {
   imports = [
 		#services
 		../../../modules/nixos/services/audio/default.nix
@@ -16,16 +16,38 @@
 		../../../modules/nixos/system/network-manager/default.nix
     ../../../modules/nixos/system/xdg-portal/default.nix
 		../../../modules/nixos/system/nvidia/default.nix
-    ../../../modules/nixos/system/sddm/default.nix
+    # ../../../modules/nixos/system/sddm/default.nix
 
     ./hardware-configuration.nix
     ./variables.nix
   ];
 
+  networking.networkmanager.dns = lib.mkForce "systemd-resolved";
+
   home-manager.users."${config.var.username}" = import ./home.nix;
 	programs.hyprland = {
     enable = true;
     withUWSM = true;
+  };
+
+  programs.steam = {
+    enable = true;
+    package = pkgs.steam.override {
+      extraEnv = {
+        SDL_VIDEODRIVER = "x11";
+        SDL_AUDIODRIVER = "pulse";
+        NIXOS_OZONE_WL = "0";
+        GTK_THEME = "Adwaita";
+      };
+    };
+  };
+
+  services.displayManager = {
+    defaultSession = "hyprland";
+    autoLogin = {
+      enable = true;
+      user = config.var.username;
+    };
   };
 
   programs.ssh = {
