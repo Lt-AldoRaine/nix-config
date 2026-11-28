@@ -120,7 +120,6 @@ execEntries
   (mkBind "${mod} + Q" hlLib.dsp.windowClose)
   (mkBind "${mod} + F" (hlLib.dsp.windowFullscreen "maximized"))
   (mkBind "${mod} + SHIFT + F" (hlLib.dsp.windowFullscreen null))
-  (mkBind "${mod} + D" (hlLib.dsp.exec "qs ipc call dash toggle"))
   (mkBind "${mod} + SHIFT + E" (hlLib.dsp.exec "qs ipc call logout toggle"))
   (mkBind "${mod} + CTRL + L" (hlLib.dsp.exec "qs ipc call lock lock"))
   (mkBind "XF86AudioRaiseVolume" (hlLib.dsp.exec "qs ipc call audio increment"))

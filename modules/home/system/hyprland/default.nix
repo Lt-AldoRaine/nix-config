@@ -40,7 +40,10 @@ let
   ];
 
   autostartCmds = [
+    "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE"
+    "${pkgs.systemd}/bin/systemctl --user start hyprland-session.target"
     "solaar -w 'hide'"
+    (lib.getExe pkgs.quickshell)
   ];
 in
 {
@@ -197,5 +200,18 @@ in
     };
   };
 
-  systemd.user.targets.hyprland-session.Unit.Wants = [ "xdg-desktop-autostart.target" ];
+  # xdg-desktop-portal 1.22+ has Requisite=graphical-session.target, so
+  # screen share (Discord, browsers) fails unless this session target is
+  # started. SDDM/LightDM's raw "hyprland" session does not start it.
+  systemd.user.targets.hyprland-session = {
+    Unit = {
+      Description = "Hyprland compositor session";
+      BindsTo = [ "graphical-session.target" ];
+      Wants = [
+        "graphical-session-pre.target"
+        "xdg-desktop-autostart.target"
+      ];
+      After = [ "graphical-session-pre.target" ];
+    };
+  };
 }
