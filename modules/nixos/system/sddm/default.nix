@@ -6,8 +6,8 @@
     package = pkgs.kdePackages.sddm; # Qt6 build required for Qylock's Qt6 themes
   };
 
-  programs.qylock = {
-    enable = true;
-    theme = "enfield";
-  };
+  # programs.qylock = {
+  #   enable = true;
+  #   theme = "enfield";
+  # };
 }
